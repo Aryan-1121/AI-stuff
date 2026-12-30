@@ -15,7 +15,8 @@ model = "openai/gpt-oss-20b"
 
 user_complaint_text = "Hi, my name is Aryan, I bought a Badminton from your website 2 weeks ago and it arrived broken. I want a refund or replacement. you can contact me at aryan@example.com or 9988776655"
 
-system_prompt = "You are a customer support assistant. You will receive a user complaint and you need to extract the following information from it: name, product, issue, contact_email, contact_phone."
+# system_prompt = "You are a customer support assistant. You will receive a user complaint and you need to extract the following information from it: name, product, issue, contact_email, contact_phone."
+system_prompt = "You are a customer support assistant. You will receive a user complaint and you need to extract the following information from it: name, product, issue, contact_email, contact_phone. Please provide the output in valid JSON format without any extra words or characters."
 
 
 message_system = {
@@ -57,7 +58,7 @@ response = client.chat.completions.create(model=model, messages=messages, max_to
 #   "contact_phone": "9988776655"
 # }
 
-# this is somewhat better, but still not exactly a valid json with some extra words and characters. So we can use Pydantic to parse the response and extract the structured data.
+# this is somewhat better, but still not exactly a valid json with some extra words and characters. So we can use Pydantic to parse the response and extract the structured data. even if it gives valid json we should use Pydantic to validate the data and ensure that it is in the correct format. can't trust the LLM to always give valid json. So we can use Pydantic to parse the response and extract the structured data.
 
 print(f"response: {response.choices[0].message.content}")
 
